@@ -48,6 +48,29 @@ def preflight():
             driver_sql(columns_query(table["name"], table["fields"]))
     app = QApplication([])
     apply_theme(app)
+    from analysis.engine import analyze, Context
+    from analysis.window import ReportWindow
+    from analysis.workbook import export_report
+    from analysis.files import analyze_file
+    from analysis.offline_html import export_html
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        data = folder / "test.csv"
+        data.write_text("TestTime,SN,V,Grade\n2026-12-31 19:00,00000001C,999,A:BIN 1# 5.601-5.620\n", encoding="utf-8")
+        local = analyze_file(data, (480, 1200))
+        assert {"分Bin分布", "班次码型", "数值复核"} <= {s.title for s in local.sections}
+        export_html(local, folder / "report.html")
+        export_report(local, folder / "report.xlsx")
+        assert "connect-src 'none'" in (folder / "report.html").read_text(encoding="utf-8")
+
+    demo = analyze("time", {"tables": [{"name": "Demo", "headers": ["Result"], "rows": [["OK"]]}]}, Context("Demo"))
+    report = ReportWindow(demo)
+    report.show()
+    app.processEvents()
+    if report.grab().isNull() or demo.sections[0].rows[0][2] != 1:
+        raise RuntimeError("Analysis preview failed")
+    report.close()
     for project in (False, True):
         window = AccessDialog(project=project)
         window.show()
@@ -65,7 +88,7 @@ def preflight():
                 or notice.body.viewport().width() < 180):
             raise RuntimeError("Message layout failed: " + kind)
         notice.reject()
-    print("Preflight OK: two projects, 102 tables, login, messages, ODBC and Excel imports.", flush=True)
+    print("Preflight OK: two projects, 102 tables, login, messages, analysis, ODBC and Excel imports.", flush=True)
 
 
 def verify(binary):
@@ -79,6 +102,8 @@ def verify(binary):
     for name in ("credentials", "gui.messages", "gui.access", "gui.main_window", "gui.projects",
                  "db.readonly", "db.connection", "core.registry", "core.time_query",
                  "core.multi_table", "core.multi_code", "core.bin_query", "core.custom_query",
+                 "gui.offline", "analysis.fields", "analysis.files", "analysis.offline_html", "analysis.tasks",
+                 "gui.insights", "analysis.engine", "analysis.window", "analysis.workbook",
                  "openpyxl", "xlsxwriter"):
         if name not in modules:
             raise RuntimeError(f"Missing module: {name}")

@@ -30,7 +30,7 @@ def main() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("SqlAngel")
     app.setApplicationDisplayName("SqlAngel")
-    app.setApplicationVersion("3.3")
+    app.setApplicationVersion("3.5")
 
     from gui.style import apply_theme
 

@@ -3,6 +3,8 @@
 from PySide6.QtCore import Qt, QDateTime, QTime, QUrl
 from PySide6.QtGui import QDesktopServices, QGuiApplication, QShortcut, QKeySequence
 from .messages import MessageBox
+from .insights import Insights
+from config.projects import active
 from PySide6.QtWidgets import (
     QWidget,
     QFrame,
@@ -57,6 +59,7 @@ class Workspace:
     def _build_ui(self):
         root = QWidget()
         self.setCentralWidget(root)
+        self.insights = {}
         shell = box(root, space=0)
         self.rail = style(QFrame(), "rail")
         self.rail.setFixedWidth(204)
@@ -98,7 +101,10 @@ class Workspace:
         side.addLayout(items)
         side.addWidget(Watermark("wings.svg", 0.52), 1)
         tools = box(vertical=True, margin=(13, 0, 13, 0), space=4)
-        tools.addWidget(label("   管理", "eyebrow"))
+        from .offline import Offline
+        self.shift_bounds=(480,1200)
+        self.offline=Offline(self)
+        tools.addWidget(self.offline.entry)
         self.schema_btn = button("   结构核对", self._schema, "schema", "nav")
         self.settings_btn = button("   连接设置", self._open_settings, "gear", "nav")
         self.project_btn = button("   项目配置", self._edit_project, "sliders", "nav")
@@ -133,11 +139,15 @@ class Workspace:
             titlebox.addWidget(label(title, "title"))
             desc = self._project_issue(mode) or desc
             subtitle = label(desc, "subtitle")
+            subtitle.setWordWrap(True)
+            subtitle.setToolTip(desc)
+            subtitle.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
             titlebox.addWidget(subtitle)
-            head.addLayout(titlebox)
+            head.addLayout(titlebox, 3)
             head.addWidget(Watermark("wings.svg", 0.56), 1)
             head.addWidget(glyph("shield", GOLD, 17))
             head.addWidget(label("只读查询", "muted"))
+            self.insights[mode] = Insights(self, mode, head, active(self.config)["name"])
             head.addSpacing(4)
             head.addWidget(
                 button(

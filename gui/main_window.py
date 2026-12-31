@@ -149,6 +149,8 @@ class MainWindow(Workspace, QMainWindow):
 
     def _start_worker(self, worker: Worker) -> None:
         self._workers.add(worker)
+        if hasattr(worker, "metrics_folder") and getattr(worker, "mode", None) in self.insights:
+            worker.finished_ok.connect(self.insights[worker.mode].ready)
         if getattr(worker, "mode", None) in self.results:
             self._log(
                 getattr(self, worker.mode + "_log"),
@@ -273,6 +275,7 @@ class MainWindow(Workspace, QMainWindow):
     def _invalidate(self, mode):
         if mode in self._busy_modes:
             return
+        self.insights[mode].clear()
         if getattr(self, "_" + mode + "_result", None) is not None:
             setattr(self, "_" + mode + "_result", None)
             getattr(self, mode + "_export_btn").setEnabled(False)
