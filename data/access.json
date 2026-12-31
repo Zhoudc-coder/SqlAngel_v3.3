@@ -1,0 +1,10 @@
+{
+  "login": {
+    "salt": "6d2d3e0b678a45aee4e562ba6c67bd50",
+    "digest": "8fb33b6c01e3b88aa6a2d75808fae8c9c0fe7a2fd7a9ebfc0c1978b29fcaf277"
+  },
+  "project": {
+    "salt": "aad24edacfce83a55d25c6ab214abc15",
+    "digest": "bb4a713389c72d786096dba4b49b77c8494600a8483a945a5a78d1bdcc42a970"
+  }
+}

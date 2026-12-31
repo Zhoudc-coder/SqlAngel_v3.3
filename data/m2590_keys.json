@@ -1,0 +1,62 @@
+[
+  {
+    "table": "Table_Base触摸屏",
+    "anchor": "cs",
+    "field": "CS+Arm_Base_Mid-C"
+  },
+  {
+    "table": "Table_Base触摸屏",
+    "anchor": "cs",
+    "field": "CS+Arm_Base_Mid-D"
+  },
+  {
+    "table": "Table_Base触摸屏",
+    "anchor": "cs",
+    "field": "CS+Arm_Base-A"
+  },
+  {
+    "table": "Table_Base触摸屏",
+    "anchor": "cs",
+    "field": "CS+Arm_Base-B"
+  },
+  {
+    "table": "Table_Base触摸屏",
+    "anchor": "cs",
+    "field": "CS+Arm_Base-E"
+  },
+  {
+    "table": "Table_Base触摸屏",
+    "anchor": "cs",
+    "field": "CS+Arm_Base-F"
+  },
+  {
+    "table": "Table_CS模组绑码",
+    "anchor": "cs",
+    "field": "Swing_Arm_Mirror_C2590P015-1_A_弧轨厚度"
+  },
+  {
+    "table": "Table_CS模组绑码",
+    "anchor": "cs",
+    "field": "Swing_Arm_C2590P014-1_B_弧轨厚度"
+  },
+  {
+    "table": "Table_CS模组绑码",
+    "anchor": "cs",
+    "field": "Swing_Arm_C2590P014-2_E_弧轨厚度"
+  },
+  {
+    "table": "Table_CS模组绑码",
+    "anchor": "cs",
+    "field": "Swing_Arm_Mirror_C2590P015-2_F_弧轨厚度"
+  },
+  {
+    "table": "Table_Base模组绑码",
+    "anchor": "cs",
+    "field": "Swing_Arm_Mid_C2590P030-1_C_弧轨厚度"
+  },
+  {
+    "table": "Table_Base模组绑码",
+    "anchor": "cs",
+    "field": "Swing_Arm_Mid_C2590P030-2_D_弧轨厚度"
+  }
+]
