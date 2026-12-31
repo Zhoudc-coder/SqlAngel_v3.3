@@ -1,0 +1,48 @@
+name: Build SqlAngel Windows
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Locate source
+        shell: pwsh
+        run: |
+          if (Test-Path 'SqlAngel/build_windows.py') {
+            "APP_DIR=SqlAngel" >> $env:GITHUB_ENV
+          } elseif (Test-Path 'build_windows.py') {
+            "APP_DIR=." >> $env:GITHUB_ENV
+          } else {
+            throw "Missing build_windows.py. Upload the SqlAngel folder to the repository root."
+          }
+      - name: Install dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r "$env:APP_DIR/requirements.txt"
+        shell: pwsh
+      - name: Check resources and build SqlAngel.exe
+        run: |
+          python "$env:APP_DIR/build_windows.py"
+        shell: pwsh
+      - name: Upload Windows application
+        uses: actions/upload-artifact@v7
+        with:
+          name: SqlAngel-Windows-x64
+          path: ${{ env.APP_DIR }}/dist/SqlAngel.exe
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
